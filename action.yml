@@ -1,0 +1,28 @@
+name: github-agent-action
+description: Turn workflow inputs into a markdown execution brief and JSON manifest for downstream agent runs.
+inputs:
+  goal:
+    description: Primary goal for the run
+    required: true
+  scope:
+    description: Scope lines or bullet list
+    required: true
+  acceptance:
+    description: Acceptance criteria lines or bullet list
+    required: true
+  output-dir:
+    description: Directory where artifacts will be written
+    required: false
+    default: artifacts
+  language:
+    description: Output language, such as en or zh-CN
+    required: false
+    default: en
+outputs:
+  brief_path:
+    description: Path to the generated markdown brief
+  manifest_path:
+    description: Path to the generated JSON manifest
+runs:
+  using: node20
+  main: src/main.js

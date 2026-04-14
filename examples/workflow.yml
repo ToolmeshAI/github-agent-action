@@ -1,0 +1,31 @@
+name: agent-brief
+
+on:
+  workflow_dispatch:
+    inputs:
+      goal:
+        description: Goal for the agent run
+        required: true
+        type: string
+      scope:
+        description: Scope lines
+        required: true
+        type: string
+      acceptance:
+        description: Acceptance lines
+        required: true
+        type: string
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ToolmeshAI/github-agent-action@v0.1.0
+        id: brief
+        with:
+          goal: ${{ inputs.goal }}
+          scope: ${{ inputs.scope }}
+          acceptance: ${{ inputs.acceptance }}
+          output-dir: ./.artifacts/agent-brief
+      - run: cat "${{ steps.brief.outputs.brief_path }}"

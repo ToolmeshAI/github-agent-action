@@ -1,0 +1,27 @@
+{
+  "name": "github-agent-action",
+  "version": "0.1.0",
+  "description": "GitHub Action that turns workflow inputs into an execution brief and JSON manifest for downstream agent runs.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "files": [
+    "action.yml",
+    "src",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "github-actions",
+    "agent",
+    "automation",
+    "brief"
+  ],
+  "license": "MIT"
+}
